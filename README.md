@@ -40,15 +40,29 @@ Request:
   "startDate": "2026-09-10",
   "endDate": "2026-09-17",
   "budget": 2500,
-  "interests": ["food", "culture"]
+  "interests": ["food", "culture"],
+  "tripStyle": "balanced"
 }
 ```
+
+`tripStyle` is optional. Allowed values are `relaxed`, `balanced`, and `packed`; omitted requests default to `balanced`. Invalid values return `400` with `invalid_trip_plan_request` details.
 
 Response contains:
 
 - generated trip ID
+- selected or defaulted `tripStyle`
 - duration
 - estimated budget
 - day-by-day itinerary
 - grouped static recommendations from Repo 3
 - demo-only disclaimer
+
+Example response excerpt:
+
+```json
+{
+  "tripStyle": "balanced",
+  "summary": "A 8-day static demo itinerary from Seattle to Tokyo with a focus on food, culture.",
+  "recommendationSource": "static-demo-data"
+}
+```
