@@ -2,6 +2,7 @@ import cors from "cors";
 import dotenv from "dotenv";
 import express from "express";
 import {
+  createRecommendationRequest,
   createTripPlan,
   validateTripPlanRequest,
   type RecommendationServiceResponse
@@ -40,11 +41,7 @@ app.post("/api/trips/plan", async (request, response) => {
     const recommendationResponse = await fetch(`${recommendationApiBaseUrl}/api/recommendations`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        destination: validation.value.destination,
-        interests: validation.value.interests,
-        budget: validation.value.budget
-      })
+      body: JSON.stringify(createRecommendationRequest(validation.value))
     });
 
     if (!recommendationResponse.ok) {
